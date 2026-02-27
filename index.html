@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Requirements Collection</title>
+    <title>FocusFlow - Boost Your Productivity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -11,26 +14,582 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --primary-blue: #2563EB;
+            --primary-dark: #1D4ED8;
+            --primary-light: #DBEAFE;
+            --success-green: #10B981;
+            --warning-orange: #F59E0B;
+            --error-red: #EF4444;
+            --dark-gray: #1F2937;
+            --medium-gray: #6B7280;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Inter', sans-serif;
             line-height: 1.6;
-            color: #2d3748;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 10px;
+            color: var(--dark-gray);
+            overflow-x: hidden;
         }
 
         .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--light-gray);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo::before {
+            content: "⚡";
+            font-size: 28px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--medium-gray);
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus {
+            color: var(--primary-blue);
+            outline: none;
+        }
+
+        .cta-button {
+            background: var(--primary-blue);
+            color: white;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .cta-button:hover,
+        .cta-button:focus {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            outline: 2px solid var(--primary-dark);
+            outline-offset: 2px;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s ease;
+        }
+
+        .mobile-menu-toggle:hover,
+        .mobile-menu-toggle:focus {
+            background: var(--light-gray);
+            outline: 2px solid var(--primary-blue);
+        }
+
+        /* Mobile menu styles */
+        .nav-links.mobile-open {
+            position: absolute;
+            top: 72px;
+            left: 0;
+            right: 0;
+            background: white;
+            flex-direction: column;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-top: 1px solid var(--light-gray);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--white) 100%);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
             max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.17;
+            margin-bottom: 24px;
+            color: var(--dark-gray);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            line-height: 1.56;
+            color: var(--medium-gray);
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 48px;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .secondary-button {
+            background: white;
+            color: var(--primary-blue);
+            padding: 16px 24px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .secondary-button:hover,
+        .secondary-button:focus {
+            background: var(--primary-blue);
+            color: white;
+            transform: scale(1.02);
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        .trust-indicators {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 48px;
+            animation: fadeInUp 0.8s ease 0.6s both;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--medium-gray);
+            font-size: 14px;
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .hero-demo {
+            margin-top: 64px;
+            animation: fadeInUp 0.8s ease 0.8s both;
+        }
+
+        .demo-mockup {
+            max-width: 600px;
             margin: 0 auto;
             background: white;
             border-radius: 16px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            animation: slideUp 0.6s ease-out;
+            padding: 24px;
+            position: relative;
         }
 
-        @keyframes slideUp {
+        .demo-mockup::before {
+            content: "";
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            width: 12px;
+            height: 12px;
+            background: var(--error-red);
+            border-radius: 50%;
+            box-shadow: 20px 0 var(--warning-orange), 40px 0 var(--success-green);
+        }
+
+        .demo-content {
+            margin-top: 24px;
+            height: 300px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--medium-gray);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 16px;
+            line-height: 1.22;
+        }
+
+        .section-heading p {
+            font-size: 18px;
+            color: var(--medium-gray);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.56;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--light-gray);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--dark-gray);
+            line-height: 1.33;
+        }
+
+        .feature-card p {
+            color: var(--medium-gray);
+            line-height: 1.6;
+        }
+
+        /* Social Proof Section */
+        .social-proof {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+
+        .testimonial {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-content {
+            font-style: italic;
+            margin-bottom: 24px;
+            color: var(--medium-gray);
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .author-info h4 {
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .author-info p {
+            color: var(--medium-gray);
+            font-size: 14px;
+            line-height: 1.43;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-top: 64px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            line-height: 1.17;
+        }
+
+        .stat-label {
+            color: var(--medium-gray);
+            font-weight: 500;
+            line-height: 1.43;
+        }
+
+        /* Download Section */
+        .download {
+            padding: 80px 0;
+            background: var(--dark-gray);
+            color: white;
+            text-align: center;
+        }
+
+        .download h2 {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            line-height: 1.22;
+        }
+
+        .download p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            line-height: 1.56;
+        }
+
+        .download-options {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .app-badges {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .app-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            color: var(--dark-gray);
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            min-width: 160px;
+            justify-content: center;
+        }
+
+        .app-badge:hover,
+        .app-badge:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            outline: 2px solid var(--primary-blue);
+        }
+
+        .email-signup {
+            display: flex;
+            gap: 12px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .email-input:focus {
+            outline: 2px solid var(--primary-blue);
+        }
+
+        .privacy-text {
+            margin-top: 16px;
+            font-size: 14px;
+            opacity: 0.7;
+            line-height: 1.43;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-gray);
+            color: white;
+            padding: 48px 0 24px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-section h4 {
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            line-height: 1.43;
+        }
+
+        .footer-section a:hover,
+        .footer-section a:focus {
+            color: white;
+            outline: none;
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .social-link:hover,
+        .social-link:focus {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.43;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
             from {
                 opacity: 0;
                 transform: translateY(30px);
@@ -41,673 +600,357 @@
             }
         }
 
-        .header {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            padding: 30px 20px;
-            text-align: center;
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
         }
 
-        .header h1 {
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-            font-weight: 700;
-            margin-bottom: 10px;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .header p {
-            font-size: clamp(1rem, 2.5vw, 1.1rem);
-            opacity: 0.9;
-            font-weight: 300;
-        }
-
-        .content {
-            padding: 30px 20px;
-        }
-
-        .alert {
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 30px;
-            border-left: 4px solid #fdcb6e;
-        }
-
-        .alert-title {
-            font-weight: 600;
-            color: #856404;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            font-size: 0.95rem;
-        }
-
-        .alert-title::before {
-            content: "⚠️";
-            margin-right: 8px;
-        }
-
-        .alert-text {
-            color: #856404;
-            font-size: 0.9rem;
-        }
-
-        .section {
-            margin-bottom: 35px;
-        }
-
-        .section h2 {
-            font-size: clamp(1.2rem, 3vw, 1.5rem);
-            font-weight: 600;
-            color: #2d3748;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #e2e8f0;
-            position: relative;
-        }
-
-        .section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 50px;
-            height: 2px;
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-
-        .requirements-list {
-            list-style: none;
-            margin-bottom: 25px;
-        }
-
-        .requirements-list li {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 12px;
-            transition: all 0.3s ease;
-            position: relative;
-            padding-left: 45px;
-            font-size: 0.95rem;
-        }
-
-        .requirements-list li:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            border-color: #4facfe;
-        }
-
-        .requirements-list li::before {
-            content: "📋";
-            position: absolute;
-            left: 15px;
-            top: 15px;
-            font-size: 1.1rem;
-        }
-
-        .requirements-list li strong {
-            color: #2b6cb0;
-            font-weight: 600;
-        }
-
-        .form-section {
-            background: #f8fafc;
-            border-radius: 12px;
-            padding: 25px 20px;
-            margin-top: 30px;
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            color: #374151;
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            background: white;
-            font-family: inherit;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: #4facfe;
-            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
-        }
-
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .btn {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            text-align: center;
-            min-width: 150px;
-            width: 100%;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
-        }
-
-        .btn:active {
+        .animate-on-scroll.animate {
+            opacity: 1;
             transform: translateY(0);
         }
 
-        .btn:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-            transform: none;
+        /* Reduce motion for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
 
-        .deliverables {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px 20px;
-            border-radius: 12px;
-            margin-top: 30px;
-        }
-
-        .deliverables h3 {
-            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .deliverables ul {
-            list-style: none;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-
-        .deliverables li {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 15px;
-            border-radius: 8px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            font-size: 0.9rem;
-        }
-
-        .deliverables li::before {
-            content: "✨";
-            margin-right: 8px;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 25px 20px;
-            color: #718096;
-            font-size: 0.85rem;
-        }
-
-        .error-message {
-            color: #ef4444;
-            font-size: 0.8rem;
-            margin-top: 5px;
-            display: none;
-        }
-
-        .loading {
-            display: none;
-            text-align: center;
-            padding: 20px;
-        }
-
-        .spinner {
-            border: 3px solid #f3f4f6;
-            border-top: 3px solid #4facfe;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 10px;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
+        /* Responsive Design */
         @media (max-width: 768px) {
-            body {
-                padding: 5px;
+            .nav-links {
+                display: none;
             }
 
-            .container {
-                margin: 0;
-                border-radius: 12px;
+            .mobile-menu-toggle {
+                display: block;
             }
 
-            .header {
-                padding: 25px 15px;
+            .hero {
+                padding: 100px 0 60px;
             }
 
-            .content {
-                padding: 20px 15px;
+            .hero h1 {
+                font-size: 36px;
+                line-height: 1.22;
             }
 
-            .form-section {
-                padding: 20px 15px;
+            .hero-subtitle {
+                font-size: 16px;
             }
 
-            .form-row {
+            .hero-ctas {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .trust-indicators {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .trust-item {
+                min-width: auto;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+
+            .section-heading p {
+                font-size: 16px;
+            }
+
+            .features-grid {
                 grid-template-columns: 1fr;
             }
 
-            .deliverables {
-                padding: 20px 15px;
-            }
-
-            .deliverables ul {
+            .testimonials {
                 grid-template-columns: 1fr;
             }
 
-            .btn {
-                font-size: 0.95rem;
-                padding: 12px 25px;
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .app-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .app-badge {
+                min-width: 200px;
+            }
+
+            .email-signup {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .download h2 {
+                font-size: 28px;
+            }
+
+            .download p {
+                font-size: 16px;
             }
         }
 
         @media (max-width: 480px) {
-            .requirements-list li {
-                padding: 12px;
-                padding-left: 40px;
-                font-size: 0.9rem;
+            .container {
+                padding: 0 16px;
             }
 
-            .requirements-list li::before {
-                left: 12px;
-                top: 12px;
-                font-size: 1rem;
+            .hero {
+                padding: 100px 0 60px;
             }
 
-            .form-group input,
-            .form-group textarea,
-            .form-group select {
-                padding: 10px 12px;
-                font-size: 0.9rem;
+            .hero h1 {
+                font-size: 28px;
             }
 
-            .form-group label {
-                font-size: 0.85rem;
+            .hero-subtitle {
+                font-size: 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+
+            .feature-card {
+                padding: 24px;
+            }
+
+            .testimonial {
+                padding: 24px;
+            }
+
+            .demo-content {
+                height: 200px;
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .section-heading h2 {
+                font-size: 24px;
+            }
+
+            .download h2 {
+                font-size: 24px;
+            }
+
+            .cta-button, .secondary-button {
+                padding: 12px 20px;
+                font-size: 14px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>UX Specification Request</h1>
-            <p>Let's gather your project requirements to create a comprehensive specification</p>
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" aria-label="FocusFlow Home">FocusFlow</a>
+                <nav class="nav" role="navigation">
+                    <ul class="nav-links" id="nav-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                    <a href="#download" class="cta-button">Get Started</a>
+                    <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+                </nav>
+            </div>
         </div>
+    </header>
 
-        <div class="content">
-            <div class="alert">
-                <div class="alert-title">Security Notice</div>
-                <div class="alert-text">
-                    Thank you for being vigilant about security! I notice no project brief or sensitive tokens were included in your request. Let's collect your requirements safely through this form.
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Focus Better, Achieve More</h1>
+                    <p class="hero-subtitle">Transform your productivity with FocusFlow's intelligent task management and distraction-blocking technology. Join thousands of professionals who've reclaimed their focus.</p>
+                    <div class="hero-ctas">
+                        <a href="#download" class="cta-button">Start Free Trial</a>
+                        <a href="#demo" class="secondary-button">Watch Demo</a>
+                    </div>
+                    <div class="trust-indicators">
+                        <div class="trust-item">
+                            <span role="img" aria-label="5 stars">⭐⭐⭐⭐⭐</span>
+                            <span>4.9/5 (2,847 reviews)</span>
+                        </div>
+                        <div class="trust-item">
+                            <span role="img" aria-label="Users">👥</span>
+                            <span>50,000+ active users</span>
+                        </div>
+                        <div class="trust-item">
+                            <span role="img" aria-label="Growth">🚀</span>
+                            <span>2x productivity increase</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-demo" id="demo">
+                    <div class="demo-mockup">
+                        <div class="demo-content">
+                            <span role="img" aria-label="Mobile app preview">📱</span> App Preview
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="section">
-                <h2>Required Information</h2>
-                <ul class="requirements-list">
-                    <li><strong>Project Overview:</strong> What product or feature are we designing?</li>
-                    <li><strong>Target Users:</strong> Who is the intended audience?</li>
-                    <li><strong>Key Objectives:</strong> What problems are we solving?</li>
-                    <li><strong>Platform Requirements:</strong> Web, mobile, desktop, or multi-platform?</li>
-                    <li><strong>Scope/Timeline:</strong> MVP features vs. future phases</li>
-                    <li><strong>Technical Constraints:</strong> Any limitations or requirements</li>
-                </ul>
+        <section id="features" class="features">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Everything You Need to Stay Focused</h2>
+                    <p>Powerful features designed to eliminate distractions and maximize your productivity throughout the day.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card animate-on-scroll">
+                        <span class="feature-icon" role="img" aria-label="Target">🎯</span>
+                        <h3>Smart Focus Sessions</h3>
+                        <p>AI-powered focus sessions that adapt to your work patterns and energy levels for optimal productivity.</p>
+                    </div>
+                    <div class="feature-card animate-on-scroll">
+                        <span class="feature-icon" role="img" aria-label="Blocked">🚫</span>
+                        <h3>Distraction Blocking</h3>
+                        <p>Intelligent website and app blocking that learns your habits and prevents productivity killers automatically.</p>
+                    </div>
+                    <div class="feature-card animate-on-scroll">
+                        <span class="feature-icon" role="img" aria-label="Analytics">📊</span>
+                        <h3>Progress Analytics</h3>
+                        <p>Detailed insights into your productivity patterns with actionable recommendations for improvement.</p>
+                    </div>
+                    <div class="feature-card animate-on-scroll">
+                        <span class="feature-icon" role="img" aria-label="Notifications">🔔</span>
+                        <h3>Smart Notifications</h3>
+                        <p>Context-aware notifications that respect your focus time and surface important tasks at the right moment.</p>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="form-section">
-                <form id="requirementsForm">
-                    <div class="form-group">
-                        <label for="projectName">Project Name *</label>
-                        <input type="text" id="projectName" name="projectName" required>
-                        <div class="error-message" id="projectName-error">Project name is required</div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="platform">Primary Platform *</label>
-                            <select id="platform" name="platform" required>
-                                <option value="">Select Platform</option>
-                                <option value="web">Web Application</option>
-                                <option value="mobile">Mobile App</option>
-                                <option value="desktop">Desktop Application</option>
-                                <option value="multi">Multi-Platform</option>
-                            </select>
-                            <div class="error-message" id="platform-error">Please select a platform</div>
-                        </div>
-                        <div class="form-group">
-                            <label for="timeline">Project Timeline</label>
-                            <select id="timeline" name="timeline">
-                                <option value="">Select Timeline</option>
-                                <option value="rush">Rush (1-2 weeks)</option>
-                                <option value="normal">Normal (3-4 weeks)</option>
-                                <option value="extended">Extended (1-2 months)</option>
-                                <option value="ongoing">Ongoing Project</option>
-                            </select>
+        <section id="testimonials" class="social-proof">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Loved by Productivity Enthusiasts</h2>
+                    <p>See how FocusFlow has transformed the work habits of thousands of professionals worldwide.</p>
+                </div>
+                <div class="testimonials">
+                    <div class="testimonial animate-on-scroll">
+                        <p class="testimonial-content">"FocusFlow completely changed how I work. I'm getting 3x more done in less time and actually enjoying my work again. The distraction blocking is a game-changer."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-label="Sarah Martinez">SM</div>
+                            <div class="author-info">
+                                <h4>Sarah Martinez</h4>
+                                <p>Product Manager, TechCorp</p>
+                            </div>
                         </div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="overview">Project Overview *</label>
-                        <textarea id="overview" name="overview" placeholder="Describe what you're building, its purpose, and main functionality..." required></textarea>
-                        <div class="error-message" id="overview-error">Project overview is required</div>
+                    <div class="testimonial animate-on-scroll">
+                        <p class="testimonial-content">"As a freelancer, staying focused is crucial. FocusFlow's smart sessions help me maintain deep focus for hours. My clients love the quality improvement in my work."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-label="Michael Johnson">MJ</div>
+                            <div class="author-info">
+                                <h4>Michael Johnson</h4>
+                                <p>Freelance Developer</p>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="targetUsers">Target Users *</label>
-                        <textarea id="targetUsers" name="targetUsers" placeholder="Describe your target audience, their demographics, technical proficiency, and use cases..." required></textarea>
-                        <div class="error-message" id="targetUsers-error">Target users description is required</div>
+                    <div class="testimonial animate-on-scroll">
+                        <p class="testimonial-content">"The analytics feature is incredible. I can actually see my productivity patterns and make data-driven decisions about when and how to work most effectively."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar" aria-label="Emily Liu">EL</div>
+                            <div class="author-info">
+                                <h4>Emily Liu</h4>
+                                <p>Marketing Director, StartupXYZ</p>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="objectives">Key Objectives *</label>
-                        <textarea id="objectives" name="objectives" placeholder="What specific problems are you solving? What are your business goals?" required></textarea>
-                        <div class="error-message" id="objectives-error">Key objectives are required</div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number" aria-label="2.5 times">2.5x</div>
+                        <div class="stat-label">Productivity Increase</div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="features">Core Features</label>
-                        <textarea id="features" name="features" placeholder="List the main features and functionalities you need..."></textarea>
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number" aria-label="89 percent">89%</div>
+                        <div class="stat-label">Less Distraction</div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="constraints">Technical Constraints</label>
-                        <textarea id="constraints" name="constraints" placeholder="Any technical limitations, integrations, or specific requirements..."></textarea>
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number" aria-label="Over 50 thousand">50K+</div>
+                        <div class="stat-label">Happy Users</div>
                     </div>
-
-                    <div class="form-group">
-                        <label for="brandGuidelines">Brand Guidelines</label>
-                        <textarea id="brandGuidelines" name="brandGuidelines" placeholder="Do you have existing brand colors, fonts, or style preferences?"></textarea>
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number" aria-label="4.9 out of 5">4.9</div>
+                        <div class="stat-label">App Store Rating</div>
                     </div>
-
-                    <div class="loading" id="loading">
-                        <div class="spinner"></div>
-                        <p>Generating your UX specification...</p>
-                    </div>
-
-                    <button type="submit" class="btn" id="submitBtn">Generate UX Specification</button>
-                </form>
+                </div>
             </div>
+        </section>
 
-            <div class="deliverables">
-                <h3>What You'll Receive</h3>
-                <ul>
-                    <li>Page structure & navigation flow</li>
-                    <li>Detailed component breakdown</li>
-                    <li>User journey diagrams</li>
-                    <li>Color palette with hex codes</li>
-                    <li>Typography guidelines</li>
-                    <li>UI interaction specifications</li>
-                    <li>Responsive design considerations</li>
-                    <li>Accessibility recommendations</li>
-                </ul>
+        <section id="download" class="download">
+            <div class="container">
+                <h2>Ready to Transform Your Productivity?</h2>
+                <p>Join thousands of professionals who've already boosted their focus with FocusFlow. Start your free 14-day trial today.</p>
+                <div class="download-options">
+                    <div class="app-badges">
+                        <a href="#" class="app-badge">
+                            <span role="img" aria-label="iOS">📱</span>
+                            Download for iOS
+                        </a>
+                        <a href="#" class="app-badge">
+                            <span role="img" aria-label="Android">🤖</span>
+                            Download for Android
+                        </a>
+                        <a href="#" class="app-badge">
+                            <span role="img" aria-label="Desktop">💻</span>
+                            Desktop App
+                        </a>
+                    </div>
+                    <form class="email-signup" id="email-form" novalidate>
+                        <input type="email" class="email-input" placeholder="Enter your email address" required aria-label="Email address" id="email-input">
+                        <button type="submit" class="cta-button">Start Free Trial</button>
+                    </form>
+                    <p class="privacy-text">No credit card required. Your data is protected and never shared.</p>
+                </div>
             </div>
-        </div>
+        </section>
+    </main>
 
-        <div class="footer">
-            <p>All information will be used solely for creating your UX specification. No data is stored permanently.</p>
-        </div>
-    </div>
-
-    <script>
-        document.getElementById('requirementsForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const formData = new FormData(this);
-            const requirements = {};
-            
-            for (let [key, value] of formData.entries()) {
-                requirements[key] = value;
-            }
-            
-            // Clear previous errors
-            document.querySelectorAll('.error-message').forEach(error => {
-                error.style.display = 'none';
-            });
-            
-            // Validate required fields
-            const requiredFields = ['projectName', 'platform', 'overview', 'targetUsers', 'objectives'];
-            let hasErrors = false;
-            
-            requiredFields.forEach(field => {
-                if (!requirements[field] || requirements[field].trim() === '') {
-                    document.getElementById(field + '-error').style.display = 'block';
-                    document.getElementById(field).style.borderColor = '#ef4444';
-                    hasErrors = true;
-                }
-            });
-            
-            if (hasErrors) {
-                document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
-                return;
-            }
-            
-            // Show loading state
-            document.getElementById('loading').style.display = 'block';
-            document.getElementById('submitBtn').disabled = true;
-            
-            // Simulate processing time
-            setTimeout(() => {
-                generateSpecification(requirements);
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('submitBtn').disabled = false;
-            }, 1500);
-        });
-
-        function generateSpecification(requirements) {
-            try {
-                const specWindow = window.open('', '_blank', 'width=1200,height=800,scrollbars=yes');
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing" id="pricing">Pricing</a></li>
+                        <li><a href="#">Downloads</a></li>
+                        <li><a href="#">What's New</a></li>
+                    </ul>
+                </div>
                 
-                if (!specWindow) {
-                    alert('Please allow popups to view your specification');
-                    return;
-                }
-                
-                const specHTML = `
-                    <!DOCTYPE html>
-                    <html lang="en">
-                    <head>
-                        <meta charset="UTF-8">
-                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                        <title>UX Specification - ${requirements.projectName}</title>
-                        <style>
-                            * { margin: 0; padding: 0; box-sizing: border-box; }
-                            body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #2d3748; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f8fafc; }
-                            .header { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 30px; border-radius: 12px; margin-bottom: 30px; text-align: center; }
-                            .header h1 { font-size: 2.2rem; margin-bottom: 10px; }
-                            .header p { font-size: 1.1rem; opacity: 0.9; }
-                            .section { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-                            .section h2 { color: #2b6cb0; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 20px; font-size: 1.5rem; }
-                            .highlight { background: #f0f9ff; padding: 15px; border-left: 4px solid #4facfe; margin: 15px 0; border-radius: 0 8px 8px 0; }
-                            .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-                            .color-palette { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
-                            .color-swatch { width: 80px; height: 80px; border-radius: 8px; border: 2px solid #e2e8f0; display: flex; align-items: end; justify-content: center; color: white; font-size: 0.7rem; font-weight: 600; padding: 5px; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
-                            .typography-demo h1 { font-size: 2.5rem; font-weight: 700; margin: 10px 0; }
-                            .typography-demo h2 { font-size: 2rem; font-weight: 600; margin: 10px 0; }
-                            .typography-demo h3 { font-size: 1.5rem; font-weight: 600; margin: 10px 0; }
-                            .typography-demo p { font-size: 1rem; font-weight: 400; margin: 10px 0; }
-                            .feature-list { list-style: none; }
-                            .feature-list li { background: #f8fafc; padding: 12px; margin: 8px 0; border-left: 3px solid #4facfe; border-radius: 0 6px 6px 0; }
-                            .next-steps ol { counter-reset: step-counter; }
-                            .next-steps li { counter-increment: step-counter; background: #f0f9ff; padding: 15px; margin: 10px 0; border-radius: 8px; position: relative; padding-left: 60px; }
-                            .next-steps li::before { content: counter(step-counter); position: absolute; left: 20px; top: 15px; background: #4facfe; color: white; width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.9rem; }
-                            @media (max-width: 768px) {
-                                body { padding: 10px; }
-                                .header { padding: 20px; }
-                                .header h1 { font-size: 1.8rem; }
-                                .section { padding: 20px; }
-                                .color-swatch { width: 60px; height: 60px; }
-                                .grid { grid-template-columns: 1fr; }
-                            }
-                        </style>
-                    </head>
-                    <body>
-                        <div class="header">
-                            <h1>UX Specification: ${requirements.projectName}</h1>
-                            <p>Platform: ${requirements.platform.charAt(0).toUpperCase() + requirements.platform.slice(1)} ${requirements.timeline ? '| Timeline: ' + requirements.timeline : ''} | Generated: ${new Date().toLocaleDateString()}</p>
-                        </div>
-                        
-                        <div class="section">
-                            <h2>📋 Project Overview</h2>
-                            <p>${requirements.overview}</p>
-                            <div class="highlight">
-                                <strong>🎯 Target Users:</strong><br>${requirements.targetUsers}
-                            </div>
-                            <div class="highlight">
-                                <strong>🚀 Key Objectives:</strong><br>${requirements.objectives}
-                            </div>
-                        </div>
-                        
-                        <div class="section">
-                            <h2>🎨 Recommended Color Palette</h2>
-                            <div class="color-palette">
-                                <div class="color-swatch" style="background: #4facfe;">#4facfe</div>
-                                <div class="color-swatch" style="background: #2d3748;">#2d3748</div>
-                                <div class="color-swatch" style="background: #f8fafc; color: #2d3748;">#f8fafc</div>
-                                <div class="color-swatch" style="background: #10b981;">#10b981</div>
-                                <div class="color-swatch" style="background: #f59e0b;">#f59e0b</div>
-                                <div class="color-swatch" style="background: #ef4444;">#ef4444</div>
-                            </div>
-                            <p><strong>Primary Brand:</strong> #4facfe (Ocean Blue) | <strong>Text:</strong> #2d3748 (Charcoal) | <strong>Background:</strong> #f8fafc (Light Gray)</p>
-                            <p><strong>Success:</strong> #10b981 | <strong>Warning:</strong> #f59e0b | <strong>Error:</strong> #ef4444</p>
-                        </div>
-                        
-                        <div class="section">
-                            <h2>📝 Typography Guidelines</h2>
-                            <div class="typography-demo">
-                                <p><strong>Font Stack:</strong> Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif</p>
-                                <h1>Heading 1 - 2.5rem (40px) / Bold</h1>
-                                <h2>Heading 2 - 2rem (32px) / Semibold</h2>
-                                <h3>Heading 3 - 1.5rem (24px) / Semibold</h3>
-                                <p>Body Text - 1rem (16px) / Regular | Line Height: 1.6</p>
-                                <p style="font-size: 0.875rem;">Small Text - 0.875rem (14px) / Regular</p>
-                            </div>
-                        </div>
-                        
-                        <div class="grid">
-                            <div class="section">
-                                <h2>⚙️ Core Features</h2>
-                                <ul class="feature-list">
-                                    ${requirements.features ? requirements.features.split('\\n').map(feature => feature.trim() ? `<li>${feature.trim()}</li>` : '').join('') : '<li>To be defined based on detailed requirements analysis</li><li>User authentication & management</li><li>Responsive design for all devices</li><li>Accessibility compliance (WCAG 2.1 AA)</li>'}
-                                </ul>
-                            </div>
-                            
-                            <div class="section">
-                                <h2>🔧 Technical Considerations</h2>
-                                <div>${requirements.constraints || '<p>Standard modern web technologies recommended:</p><ul style="margin-left: 20px; margin-top: 10px;"><li>HTML5, CSS3, JavaScript ES6+</li><li>Responsive design (mobile-first)</li><li>Cross-browser compatibility</li><li>Progressive Web App capabilities</li><li>SEO optimization</li></ul>'}</div>
-                                ${requirements.brandGuidelines ? `<div class="highlight"><strong>Brand Guidelines:</strong><br>${requirements.brandGuidelines}</div>` : ''}
-                            </div>
-                        </div>
-                        
-                        <div class="section">
-                            <h2>📱 Responsive Design Breakpoints</h2>
-                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
-                                <div style="background: #f0f9ff; padding: 15px; border-radius: 8px; text-align: center;">
-                                    <strong>📱 Mobile</strong><br>320px - 767px
-                                </div>
-                                <div style="background: #f0f9ff; padding: 15px; border-radius: 8px; text-align: center;">
-                                    <strong>📱 Tablet</strong><br>768px - 1023px
-                                </div>
-                                <div style="background: #f0f9ff; padding: 15px; border-radius: 8px; text-align: center;">
-                                    <strong>💻 Desktop</strong><br>1024px+
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="section next-steps">
-                            <h2>🚀 Next Steps</h2>
-                            <ol>
-                                <li><strong>Review & Approval:</strong> Stakeholder review of this specification document</li>
-                                <li><strong>Wireframing:</strong> Create low-fidelity wireframes for key user flows</li>
-                                <li><strong>Prototyping:</strong> Develop interactive high-fidelity prototypes</li>
-                                <li><strong>User Testing:</strong> Validate designs with target users</li>
-                                <li><strong>Design System:</strong> Create comprehensive component library</li>
-                                <li><strong>Development Handoff:</strong> Prepare detailed specifications for developers</li>
-                            </ol>
-                        </div>
-                        
-                        <div style="text-align: center; padding: 30px; color: #718096; background: white; border-radius: 8px; margin-top: 20px;">
-                            <p>📄 This specification serves as the foundation for your project. All stakeholders should review and approve before proceeding to the design phase.</p>
-                        </div>
-                    </body>
-                    </html>
-                `;
-                
-                specWindow.document.write(specHTML);
-                specWindow.document.close();
-                
-                // Show success message
-                const successAlert = document.createElement('div');
-                successAlert.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #10b981; color: white; padding: 15px 20px; border-radius: 8px; font-weight: 600; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15);';
-                successAlert.textContent = '✅ Specification generated successfully!';
-                document.body.appendChild(successAlert);
-                
-                setTimeout(() => {
-                    successAlert.remove();
-                }, 3000);
-                
-            } catch (error) {
-                console.error('Error generating specification:', error);
-                alert('There was an error generating your specification. Please try again.');
-            }
-        }
-
-        // Enhanced form validation and UX improvements
-        document.addEventListener('DOMContentLoaded', function() {
-            const inputs = document.querySelectorAll('input, textarea, select');
-            
-            inputs.forEach(input => {
-                input.addEventListener('blur', function() {
-                    const errorElement = document.getElementById(this.id + '-error');
-                    
-                    if (this.hasAttribute('required') && !this.value.trim()) {
-                        this.style.borderColor = '#ef4444';
-                        if (errorElement) {
-                            errorElement.style.display = 'block';
-                        }
-                    } else {
-                        
