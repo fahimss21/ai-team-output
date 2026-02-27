@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Project Brief Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #f8fafc;
+            --accent-color: #10b981;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --success-color: #10b981;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .header {
+            background: var(--primary-color);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .form-section {
+            background: var(--secondary-color);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            min-height: 44px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .output-section {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .output-header {
+            background: var(--text-primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .output-header h2 {
+            font-size: 1.25rem;
+            margin: 0;
+        }
+
+        .output-content {
+            padding: 1.5rem;
+            min-height: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+            font-family: inherit;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            background: #f8fafc;
+        }
+
+        .spec-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .spec-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .spec-section h4 {
+            color: var(--text-primary);
+            margin: 1rem 0 0.5rem;
+            font-size: 1rem;
+        }
+
+        .spec-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .spec-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            word-wrap: break-word;
+        }
+
+        .spec-list li:last-child {
+            border-bottom: none;
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .color-item {
+            text-align: center;
+        }
+
+        .color-swatch {
+            width: 100%;
+            height: 60px;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            border: 2px solid #e2e8f0;
+        }
+
+        .copy-btn {
+            background: var(--success-color);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            min-height: 36px;
+            display: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: #059669;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 3rem 1rem;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .required {
+            color: var(--error-color);
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 0.25rem;
+            color: var(--text-secondary);
+            cursor: help;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-primary);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            z-index: 1000;
+            max-width: 200px;
+            white-space: normal;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0.5rem;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .header {
+                padding: 1.5rem 1rem;
+            }
+
+            .form-section {
+                padding: 1.5rem 1rem;
+            }
+
+            .color-palette {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .spec-section {
+                padding: 1rem;
+            }
+
+            .output-content {
+                padding: 1rem;
+            }
+
+            .output-header {
+                padding: 1rem;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .copy-btn {
+                align-self: stretch;
+            }
+
+            .tooltip:hover::after {
+                left: 10px;
+                transform: none;
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .header p {
+                font-size: 0.9rem;
+            }
+
+            .form-section {
+                padding: 1rem;
+            }
+
+            .spec-section {
+                padding: 0.75rem;
+            }
+
+            .output-content {
+                padding: 0.75rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎨 UX Specification Generator</h1>
+            <p>Transform your project brief into comprehensive UX specifications</p>
+        </header>
+
+        <main class="main-content">
+            <section class="form-section">
+                <h2>
+                    📝 Project Brief
+                    <span class="tooltip" data-tooltip="Fill out all required fields to generate a complete UX specification">ℹ️</span>
+                </h2>
+                
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label for="projectType">Product/Platform Type <span class="required">*</span></label>
+                        <select id="projectType" class="form-control" required>
+                            <option value="">Select platform type</option>
+                            <option value="web-app">Web Application</option>
+                            <option value="mobile-app">Mobile Application</option>
+                            <option value="website">Website</option>
+                            <option value="dashboard">Dashboard/Admin Panel</option>
+                            <option value="ecommerce">E-commerce Platform</option>
+                            <option value="saas">SaaS Platform</option>
+                            <option value="landing-page">Landing Page</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetUsers">Target Users <span class="required">*</span></label>
+                        <textarea id="targetUsers" class="form-control" placeholder="Describe your target audience, demographics, use cases, and pain points..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessGoals">Business Goals <span class="required">*</span></label>
+                        <textarea id="businessGoals" class="form-control" placeholder="What problem are you solving? What are your primary objectives?" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="keyFeatures">Key Features/Functionality <span class="required">*</span></label>
+                        <textarea id="keyFeatures" class="form-control" placeholder="List the main features and functionality required..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brandStyle">Brand Style Preference</label>
+                        <select id="brandStyle" class="form-control">
+                            <option value="">Select brand style</option>
+                            <option value="modern-minimal">Modern & Minimal</option>
+                            <option value="corporate-professional">Corporate & Professional</option>
+                            <option value="creative-bold">Creative & Bold</option>
+                            <option value="warm-friendly">Warm & Friendly</option>
+                            <option value="tech-innovative">Tech & Innovative</option>
+                            <option value="luxury-premium">Luxury & Premium</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="constraints">Technical Constraints</label>
+                        <textarea id="constraints" class="form-control" placeholder="Any technical limitations, browser requirements, or platform constraints..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeline">Timeline & Scope</label>
+                        <input type="text" id="timeline" class="form-control" placeholder="e.g., 4 weeks, MVP first, phased approach...">
+                    </div>
+
+                    <button type="submit" class="btn">
+                        🚀 Generate UX Specification
+                    </button>
+                </form>
+            </section>
+
+            <section class="output-section">
+                <div class="output-header">
+                    <h2>📋 Generated UX Specification</h2>
+                    <button class="copy-btn" id="copyBtn">📋 Copy</button>
+                </div>
+                
+                <div class="output-content" id="outputContent">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                        </svg>
+                        <p>Fill out the project brief to generate your UX specification</p>
+                    </div>
+                </div>
+
+                <div class="loading" id="loadingState">
+                    <div class="spinner"></div>
+                    <p>Generating comprehensive UX specification...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const form = document.getElementById('projectForm');
+        const outputContent = document.getElementById('outputContent');
+        const loadingState = document.getElementById('loadingState');
+        const copyBtn = document.getElementById('copyBtn');
+
+        const brandStyles = {
+            'modern-minimal': {
+                primary: '#2563eb',
+                secondary: '#64748b',
+                accent: '#10b981',
+                background: '#ffffff',
+                surface: '#f8fafc',
+                typography: 'Inter, system-ui, sans-serif',
+                description: 'Clean, spacious design with subtle shadows and plenty of whitespace'
+            },
+            'corporate-professional': {
+                primary: '#1e40af',
+                secondary: '#374151',
+                accent: '#059669',
+                background: '#ffffff',
+                surface: '#f9fafb',
+                typography: 'Source Sans Pro, Arial, sans-serif',
+                description: 'Traditional, trustworthy design with structured layouts and conservative colors'
+            },
+            'creative-bold': {
+                primary: '#7c3aed',
+                secondary: '#ec4899',
+                accent: '#f59e0b',
+                background: '#fefefe',
+                surface: '#faf5ff',
+                typography: 'Poppins, Helvetica, sans-serif',
+                description: 'Vibrant colors, dynamic layouts, and creative visual elements'
+            },
+            'warm-friendly': {
+                primary: '#ea580c',
+                secondary: '#78716c',
+                accent: '#22c55e',
+                background: '#fffbeb',
+                surface: '#fef3c7',
+                typography: 'Nunito, Georgia, serif',
+                description: 'Warm colors, rounded corners, and approachable design elements'
+            },
+            'tech-innovative': {
+                primary: '#0891b2',
+                secondary: '#475569',
+                accent: '#8b5cf6',
+                background: '#f8fafc',
+                surface: '#e2e8f0',
+                typography: 'JetBrains Mono, monospace',
+                description: 'Modern tech aesthetic with gradients, sharp edges, and futuristic elements'
+            },
+            'luxury-premium': {
+                primary: '#1f2937',
+                secondary: '#6b7280',
+                accent: '#d97706',
+                background: '#ffffff',
+                surface: '#f9fafb',
+                typography: 'Playfair Display, serif',
+                description: 'Elegant design with premium materials, gold accents, and refined typography'
+            }
+        };
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateUXSpecification();
+        });
+
+        copyBtn.addEventListener('click', function() {
+            const content = outputContent.textContent;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(content).then(() => {
+                    copyBtn.textContent = '✅ Copied!';
+                    setTimeout(() => {
+                        copyBtn.textContent = '📋 Copy';
+                    }, 2000);
+                }).catch(() => {
+                    fallbackCopyText(content);
+                });
+            } else {
+                fallbackCopyText(content);
+            }
+        });
+
+        function fallbackCopyText(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                copyBtn.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    copyBtn.textContent = '📋 Copy';
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function generateUXSpecification() {
+            // Show loading state
+            outputContent.style.display = 'none';
+            loadingState.style.display = 'block';
+
+            // Get form values
+            const formData = {
+                projectType: document.getElementById('projectType').value,
+                targetUsers: document.getElementById('targetUsers').value,
+                businessGoals: document.getElementById('businessGoals').value,
+                keyFeatures: document.getElementById('keyFeatures').value,
+                brandStyle: document.getElementById('brandStyle').value,
+                constraints: document.getElementById('constraints').value,
+                timeline: document.getElementById('timeline').value
+            };
+
+            // Simulate processing time
+            setTimeout(() => {
+                const specification = createUXSpecification(formData);
+                displaySpecification(specification);
+                
+                loadingState.style.display = 'none';
+                outputContent.style.display = 'block';
+                copyBtn.style.display = 'block';
+            }, 1500);
+        }
+
+        function createUXSpecification(data) {
+            const selectedStyle = brandStyles[data.brandStyle] || brandStyles['modern-minimal'];
+            
+            return {
+                overview: {
+                    projectType: data.projectType,
+                    targetUsers: data.targetUsers,
+                    businessGoals: data.businessGoals
+                },
+                architecture: generatePageArchitecture(data.projectType, data.keyFeatures),
+                components: generateComponentBreakdown(data.projectType),
+                userFlows: generateUserFlows(data.projectType, data.keyFeatures),
+                designSystem: {
+                    colors: selectedStyle,
+                    typography: generateTypographySystem(selectedStyle.typography),
+                    spacing: generateSpacingSystem(),
+                    components: generateUIComponents()
+                },
+                guidelines: generateUXGuidelines(data),
+                accessibility: generateAccessibilityNotes(),
+                responsive: generateResponsiveConsiderations()
+            };
+        }
+
+        function generatePageArchitecture(projectType, features) {
+            const basePages = ['Home/Dashboard', 'Authentication', '404 Error'];
+            const architectures = {
+                'web-app': [...basePages, 'User Profile', 'Settings', 'Main Application Views'],
+                'mobile-app': [...basePages, 'Onboarding', 'Main Navigation', 'Profile'],
+                'website': ['Home', 'About', 'Services', 'Contact', 'Blog'],
+                'dashboard': [...basePages, 'Analytics', 'Reports', 'User Management'],
+                'ecommerce': ['Home', 'Product Catalog', 'Product Details', 'Cart', 'Checkout', 'User Account'],
+                'saas': [...basePages, 'Pricing', 'Features', 'User Dashboard', 'Admin Panel'],
+                'landing-page': ['Hero Section', 'Features', 'Testimonials', 'CTA', 'Footer']
+            };
+            
+            return architectures[projectType] || basePages;
+        }
+
+        function generateComponentBreakdown(projectType) {
+            const baseComponents = ['Header/Navigation', 'Footer', 'Button System', 'Form Elements', 'Cards', 'Modals'];
+            const specificComponents = {
+                'web-app': [...baseComponents, 'Sidebar Navigation', 'Data Tables', 'Charts', 'Progress Indicators'],
+                'mobile-app': ['Tab Bar', 'Action Sheets', 'Pull-to-Refresh', 'Swipe Gestures', ...baseComponents],
+                'ecommerce': [...baseComponents, 'Product Grid', 'Shopping Cart', 'Payment Forms', 'Reviews'],
+                'dashboard': [...baseComponents, 'Widget System', 'Data Visualization', 'Filters', 'Export Functions'],
+                'saas': [...baseComponents, 'Pricing Tables', 'Feature Comparison', 'Usage Metrics']
+            };
+            
+            return specificComponents[projectType] || baseComponents;
+        }
+
+        function generateUserFlows(projectType, features) {
+            return [
+                'User Registration/Login Flow',
+                'Primary Task Completion Flow',
+                'Error State Recovery Flow',
+                'Mobile Responsive Flow'
+            ];
+        }
+
+        function generateTypographySystem(fontFamily) {
+            return {
+                primary: fontFamily,
+                headings: {
+                    h1: '2.5rem / 700',
+                    h2: '2rem / 600',
+                    h3: '1.5rem / 600',
+                    h4: '1.25rem / 500'
+                },
+                body: {
+                    large: '1.125rem / 400',
+                    regular: '1rem / 400',
+                    small: '0.875rem / 400'
+                }
+            };
+        }
+
+        function generateSpacingSystem() {
+            return {
+                xs: '0.25rem',
+                sm: '0.5rem',
+                md: '1rem',
+                lg: '1.5rem',
+                xl: '2rem',
+                xxl: '3rem'
+            };
+        }
+
+        function generateUIComponents() {
+            return [
+                'Primary/Secondary Buttons',
+                'Input Fields & Validation',
+                'Loading States',
+                'Empty States',
+                'Error Messages',
+                'Success Notifications',
+                'Navigation Elements',
+                'Card Components',
+                'List Items',
+                'Progress Indicators'
+            ];
+        }
+
+        function generateUXGuidelines(data) {
+            return [
+                'Maintain consistent visual hierarchy',
+                'Ensure clear call-to-action placement',
+                'Implement progressive disclosure',
+                'Provide immediate feedback for user actions',
+                'Use familiar interaction patterns',
+                'Optimize for task completion speed',
+                'Include helpful micro-interactions'
+            ];
+        }
+
+        function generateAccessibilityNotes() {
+            return [
+                'WCAG 2.1 AA compliance required',
+                'Minimum color contrast ratio 4.5:1',
+                'Keyboard navigation support',
+                'Screen reader compatibility',
+                'Alt text for all images',
+                'Focus indicators on interactive elements',
+                'Semantic HTML structure'
+            ];
+        }
+
+        function generateResponsiveConsiderations() {
+            return [
+                'Mobile-first design approach',
+                'Breakpoints: 320px, 768px, 1024px, 1440px',
+                'Touch-friendly interface (44px min touch targets)',
+                'Optimized content hierarchy for small screens',
+                'Simplified navigation on mobile',
+                'Performance optimization for mobile devices'
+            ];
+        }
+
+        function displaySpecification(spec) {
+            const html = `
+                <div class="spec-section">
+                    <h3>🎯 Project Overview</h3>
+                    <h4>Platform Type:</h4>
+                    <p>${spec.overview.projectType.replace('-', ' ').toUpperCase()}</p>
+                    
+                    <h4>Target Users:</h4>
+                    <p>${spec.overview.targetUsers}</p>
+                    
+                    <h4>Business Goals:</h4>
+                    <p>${spec.overview.businessGoals}</p>
+                </div>
+
+                <div class="spec-section">
+                    <h3>🏗️ Page Architecture</h3>
+                    <ul class="spec-list">
+                        ${spec.architecture.map(page => `<li>• ${page}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="spec-section">
+                    <h3>🧩 Component Breakdown</h3>
+                    <ul class="spec-list">
+                        ${spec.components.map(component => `<li>• ${component}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="spec-section">
+                    <h3>🔄 User Flow Diagrams</h3>
+                    <ul class="spec-list">
+                        ${spec.userFlows.map(flow => `<li>• ${flow}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="spec-section">
+                    <h3>🎨 Color Palette</h3>
+                    <div class="color-palette">
+                        <div class="color-item">
+                            <div class="color-swatch" style="background-color: ${spec.designSystem.colors.primary}"></div>
+                            <strong>Primary</strong><br>
+                            <code>${spec.designSystem.colors.primary}</code>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-swatch" style="background-color: ${spec.designSystem.colors.secondary}"></div>
+                            <strong>Secondary</strong><br>
+                            <code>${spec.designSystem.colors.secondary}</code>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-swatch" style="background-color: ${spec.designSystem.colors.accent}"></div>
+                            <strong>Accent</strong><br>
+                            <code>${spec.designSystem.colors.accent}</code>
+                        </div>
+                        <div class="color-item">
+                            <div class="color-swatch" style="background-color: ${spec.designSystem.colors.background}; border: 2px solid #e2e8f0;"></div>
+                            <strong>Background</strong><br>
+                            <code>${spec.designSystem.colors.background}</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="spec-section">
+                    <h3>📝 Typography Specifications</h3>
+                    <h4>Primary Font:</h4>
+                    <p>${spec.designSystem.typography.primary}</p>
+                    
+                    <h4>Heading Scales:</h4>
+                    <ul class="spec-list">
+                        <li>H1: ${spec.designSystem.typography.headings.h1}</li>
+                        <li>H2: ${spec.designSystem.typography.headings.h2}</li>
+                        <li>H3: ${spec.designSystem.typography.headings.h3}</li>
+                        <li>H4: ${spec.designSystem.typography.headings.h4}</li>
+                    </ul>
+                    
+                    <h4>Body Text:</h4>
+                    <ul class="spec-list">
+                        <li>Large: ${spec.designSystem.typography.body.large}</li>
+                        <li>Regular: ${spec.designSystem.typography.body.regular}</li>
+                        <li>Small: ${spec.designSystem.typography.body.small}</li>
+                    </ul>
+                </div>
+
+                <div class="spec-section">
+                    <h3>📐 Spacing System</h3>
+                    <ul class="spec-list">
+                        <li>XS: ${spec.designSystem.spacing.xs}</li>
+                        <li>SM: ${spec.designSystem.spacing.sm}</li>
+                        <li>MD: ${spec.designSystem.spacing.md}</li>
+                        <li>LG: ${spec.designSystem.spacing.lg}</li>
+                        <li>XL: ${spec.designSystem.spacing.xl}</li>
+                        <li>XXL: ${spec.designSystem.spacing.xxl}</li>
+                    </ul>
+                </div>
+
+                <div class="spec-section">
+                    <h3>🎯 Key UI/UX Guidelines</h3>
+                    <ul class="spec-list">
+                        ${spec.guidelines.map(guideline => `<li>• ${guideline}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="spec-section">
+                    <h3>📱 Responsive Considerations</h3>
+                
